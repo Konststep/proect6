@@ -2,25 +2,23 @@
 #include <clocale>
 #include <Windows.h>
 using namespace std;
+int b = 0;
+int n = 1;
+int res = 0;
 
-
-void fib(int a, int next=1, int res = 0)
+int fib(int a)
 {
-	int b=0;
-	cout << b << " " << next << " ";
-
-	for (int i = 0; i < a-2; i++)
+	if (a == 2)
 	{
-		res = b + next;
-		b = next;
-		next = res;
-		
-		cout << res << " ";
-		
-		
+		return 0;
 	}
-	
-
+	else {
+		res = b + n;
+		b = n;
+		n = res;
+		cout << res << " ";
+		}
+	return fib(a-1);
 }
 
 int main()
@@ -32,11 +30,10 @@ int main()
 
 	cout << "Введите число : " << endl;
 	cin >> a;
-
 	cout << "Числа Фибоначчи : " << endl;
-
+	cout << b << " " << n << " ";
 	fib(a);
-	
+
 
 	return EXIT_SUCCESS;
 }
